@@ -1,0 +1,6 @@
+# Soul Spry By Shiimpy — Luxury Skin Clinic, Noida
+User-agent: *
+Allow: /
+Disallow: /images/raw/
+
+Sitemap: https://soulsprybyshiimpy.com/sitemap.xml

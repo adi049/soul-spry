@@ -1,0 +1,115 @@
+/* =============================================================
+   SOUL SPRY BY SHIIMPY — animations.css
+   Keyframes, scroll-reveal states, hover motion, micro-interactions
+   ============================================================= */
+
+/* ---------- KEYFRAMES ---------- */
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes cueRun{0%{top:-56px}60%{top:56px}100%{top:56px}}
+@keyframes pulseRing{0%{transform:scale(.86);opacity:.9}70%{transform:scale(1.35);opacity:0}100%{opacity:0}}
+@keyframes drawTick{to{stroke-dashoffset:0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes floatySlow{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-26px,0)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes fadeUpIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 8px rgba(231,150,174,.4))}50%{filter:drop-shadow(0 0 26px rgba(231,150,174,.85))}}
+@keyframes orbDrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3vw,-3vh,0) scale(1.08)}100%{transform:translate3d(0,0,0) scale(1)}}
+
+/* ---------- AMBIENT MOTION ---------- */
+.orb.a{animation:orbDrift 22s ease-in-out infinite}
+.orb.b{animation:orbDrift 28s ease-in-out infinite reverse}
+.orb.c{animation:orbDrift 34s ease-in-out infinite}
+.floaty{animation:floaty 6s ease-in-out infinite}
+.floaty-slow{animation:floatySlow 11s ease-in-out infinite}
+.glow-pulse{animation:glowPulse 3.4s ease-in-out infinite}
+
+/* Shimmer skeleton for lazy media */
+.skeleton{
+  background:linear-gradient(100deg,#f7e8ee 20%,#fff6f9 40%,#f7e8ee 60%);
+  background-size:200% 100%;animation:shimmer 1.6s linear infinite;
+}
+
+/* ---------- SCROLL REVEAL (IntersectionObserver driven) ---------- */
+[data-reveal]{
+  opacity:0;will-change:transform,opacity,filter;
+  transition:
+    opacity 1.05s var(--ease),
+    transform 1.05s var(--ease),
+    filter 1.05s var(--ease),
+    clip-path 1.15s var(--ease);
+  transition-delay:var(--d,0ms);
+}
+[data-reveal="up"]{transform:translateY(46px)}
+[data-reveal="down"]{transform:translateY(-38px)}
+[data-reveal="left"]{transform:translateX(-58px)}
+[data-reveal="right"]{transform:translateX(58px)}
+[data-reveal="scale"]{transform:scale(.9)}
+[data-reveal="blur"]{filter:blur(16px);transform:translateY(26px)}
+[data-reveal="mask"]{clip-path:inset(0 0 100% 0);transform:translateY(24px)}
+[data-reveal="maskx"]{clip-path:inset(0 100% 0 0)}
+[data-reveal="zoom"]{transform:scale(1.14);clip-path:inset(6% 6% 6% 6% round 26px)}
+[data-reveal].in{
+  opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0 round 0);
+}
+[data-reveal="zoom"].in{clip-path:inset(0 0 0 0 round var(--r-lg))}
+
+/* Stagger helper */
+[data-stagger]>*{opacity:0;transform:translateY(34px);transition:opacity .95s var(--ease),transform .95s var(--ease)}
+[data-stagger].in>*{opacity:1;transform:none}
+
+/* ---------- TEXT REVEAL (word / char split) ---------- */
+.split-line{display:block;overflow:hidden}
+.split-word,.split-char{display:inline-block;will-change:transform,opacity}
+.tr-mask .split-word{transform:translateY(105%);opacity:0;transition:transform 1.05s var(--ease),opacity .8s var(--ease);transition-delay:var(--wd,0ms)}
+.tr-mask.in .split-word{transform:none;opacity:1}
+.tr-char .split-char{opacity:0;transform:translateY(60%) rotate(4deg);transition:transform .85s var(--ease),opacity .6s;transition-delay:var(--cd,0ms)}
+.tr-char.in .split-char{opacity:1;transform:none}
+
+/* ---------- 3D TILT ---------- */
+.tilt{transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.tilt .tilt-inner{transform:translateZ(34px);transition:transform .6s var(--ease)}
+.tilt:hover{transition:transform .12s linear}
+
+/* Magnetic buttons */
+.magnetic{transition:transform .5s var(--ease)}
+
+/* ---------- HOVER LIFTS ---------- */
+.lift{transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.lift:hover{transform:translateY(-10px)}
+
+/* ---------- PRELOADER TIMELINE (CSS fallback if GSAP absent) ---------- */
+.pl-run .pl-soul{animation:plLeft 1.15s .18s var(--ease) forwards}
+.pl-run .pl-spry{animation:plRight 1.15s .18s var(--ease) forwards}
+.pl-run .pl-by{animation:plBy .85s 1.15s var(--ease) forwards}
+.pl-run .pl-rule{animation:plRule 1s 1.25s var(--ease) forwards}
+@keyframes plLeft{0%{transform:translateX(-46vw) rotate(-6deg);opacity:0}55%{opacity:1}100%{transform:translateX(0) rotate(0);opacity:1}}
+@keyframes plRight{0%{transform:translateX(46vw) rotate(6deg);opacity:0}55%{opacity:1}100%{transform:translateX(0) rotate(0);opacity:1}}
+@keyframes plBy{to{opacity:1;transform:none}}
+@keyframes plRule{to{width:clamp(120px,22vw,260px)}}
+.pl-out .pl-inner{animation:plOut 1.15s var(--ease) forwards}
+@keyframes plOut{0%{transform:scale(1);opacity:1;filter:blur(0)}35%{transform:scale(1.16)}100%{transform:scale(.34);opacity:0;filter:blur(6px)}}
+
+/* ---------- NAV DRAWER LINK STAGGER ---------- */
+body.menu-open .nav-drawer a:nth-child(1){transition-delay:.12s}
+body.menu-open .nav-drawer a:nth-child(2){transition-delay:.18s}
+body.menu-open .nav-drawer a:nth-child(3){transition-delay:.24s}
+body.menu-open .nav-drawer a:nth-child(4){transition-delay:.3s}
+body.menu-open .nav-drawer a:nth-child(5){transition-delay:.36s}
+body.menu-open .nav-drawer a:nth-child(6){transition-delay:.42s}
+body.menu-open .nav-drawer .dr-foot{transition-delay:.5s}
+
+/* ---------- AOS SOFTENING ---------- */
+[data-aos]{pointer-events:auto}
+[data-aos][data-aos][data-aos-duration="1200"],body[data-aos-duration="1200"] [data-aos]{transition-duration:1.2s}
+
+/* ---------- SECTION EDGE FADE ---------- */
+.edge-fade::before,.edge-fade::after{content:"";position:absolute;left:0;right:0;height:120px;pointer-events:none;z-index:2}
+.edge-fade::before{top:0;background:linear-gradient(180deg,var(--cream),transparent)}
+.edge-fade::after{bottom:0;background:linear-gradient(0deg,var(--cream),transparent)}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  [data-reveal],[data-stagger]>*,.tr-mask .split-word,.tr-char .split-char{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+}

@@ -1,0 +1,122 @@
+/* =============================================================
+   SOUL SPRY BY SHIIMPY — responsive.css
+   Desktop → Laptop → Tablet → Mobile
+   ============================================================= */
+
+/* ---------- LARGE LAPTOP ---------- */
+@media (max-width:1280px){
+  .nav-links a{padding:.6rem .72rem;font-size:.66rem;letter-spacing:.16em}
+  .f-grid{grid-template-columns:1.4fr 1fr 1fr}
+  .f-grid .f-col:last-child{grid-column:1/-1}
+}
+
+/* ---------- LAPTOP ---------- */
+@media (max-width:1120px){
+  .g-4{grid-template-columns:repeat(3,1fr)}
+  .masonry{columns:3}
+  .book-grid{grid-template-columns:1fr}
+  .book-aside{order:2}
+}
+
+/* ---------- TABLET ---------- */
+@media (max-width:980px){
+  :root{--nav-h:76px}
+  .nav-links,.nav-cta{display:none}
+  .nav-toggle{display:flex}
+  .site-nav .nav-inner{padding:.6rem .7rem .6rem 1.05rem}
+  .g-3,.g-4{grid-template-columns:repeat(2,1fr)}
+  .counters{grid-template-columns:repeat(2,1fr);gap:2rem 1rem}
+  .split,.profile,.profile.reverse{grid-template-columns:1fr;gap:2.2rem}
+  .masonry{columns:2}
+  .hero-inner{padding-top:calc(var(--nav-h) + 8vh)}
+  .cta-band{border-radius:var(--r-lg)}
+  .photo-frame::before{inset:-10px -10px 18px 18px}
+
+  /* Founder & doctor keep image-left / text-right on tablet & phone */
+  .profile.keep-split,.profile.keep-split.reverse{
+    grid-template-columns:minmax(120px,.85fr) minmax(0,1.6fr);
+    gap:1.15rem;align-items:flex-start;
+  }
+  .profile.keep-split .profile-photo{aspect-ratio:3/4;border-radius:20px 20px 20px 4px}
+  .profile.keep-split .badge-float{display:none}
+  .profile.keep-split .photo-frame::before{display:none}
+  .profile.keep-split .profile-body h2{font-size:clamp(1.5rem,5.4vw,2.2rem)}
+  .profile.keep-split .role{margin-bottom:.7rem;letter-spacing:.22em;font-size:.58rem}
+}
+
+/* ---------- SMALL TABLET / LARGE PHONE ---------- */
+@media (max-width:760px){
+  .container{width:min(100% - 2rem,var(--maxw))}
+  .container-wide{width:min(100% - 1.6rem,1560px)}
+  .section{padding:clamp(56px,11vw,84px) 0}
+  .hero{min-height:92svh}
+  .hero-stats{gap:1.5rem}
+  .hero-actions .btn{flex:1 1 auto;justify-content:center}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .f-grid .f-col:first-child{grid-column:1/-1}
+  .f-bottom{justify-content:center;text-align:center}
+  .float-stack{right:12px;bottom:12px;gap:.5rem}
+  .fbtn{width:48px;height:48px}
+  .fbtn svg{width:21px;height:21px}
+  .fbtn::after{display:none}
+  .help-box{left:12px;right:auto;bottom:12px;width:min(240px,calc(100vw - 96px));padding:1.05rem 1.1rem 1.15rem}
+  .help-box b{font-size:1.22rem}
+  .help-box p{font-size:.75rem;margin-bottom:.75rem}
+  .lb-prev{left:1rem}
+  .lb-next{right:1rem}
+  .lb-btn{width:44px;height:44px}
+}
+
+/* ---------- PHONE ---------- */
+@media (max-width:600px){
+  body{font-size:15px;line-height:1.7}
+  .g-2,.g-3,.g-4{grid-template-columns:1fr}
+  .masonry{columns:2;column-gap:10px}
+  .masonry .m-item{margin-bottom:10px;border-radius:14px}
+  .m-cap{opacity:1;transform:none;left:.7rem;right:.7rem;bottom:.6rem}
+  .m-cap b{font-size:.92rem}
+  .m-cap small{font-size:.5rem;letter-spacing:.18em}
+  .f-grid{grid-template-columns:1fr}
+  .f-grid .f-col{border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:1.2rem}
+  .book-form{padding:1.4rem}
+  .f-grid.form-cols,.book-form .f-grid{grid-template-columns:1fr}
+  .counters{grid-template-columns:repeat(2,1fr)}
+  .eyebrow{letter-spacing:.3em;font-size:.62rem}
+  .eyebrow::before,.eyebrow.center::after{width:24px}
+  .btn{padding:.92rem 1.6rem;font-size:.66rem;letter-spacing:.18em}
+  .page-hero{min-height:66svh}
+  .cta-band{padding:2.2rem 1.3rem;border-radius:24px}
+  .svc-card p{min-height:0}
+  .nav-drawer{padding:5.2rem 1.5rem 2rem}
+  .info-card{padding:1.5rem 1.25rem}
+  .tcard{padding:1.5rem}
+  .tcard p{font-size:1.08rem}
+}
+
+/* ---------- SMALL PHONE ---------- */
+@media (max-width:400px){
+  .brand-text b{font-size:1.15rem}
+  .brand-mark{width:34px;height:34px}
+  .masonry{columns:1}
+  .hero .sub{letter-spacing:.34em}
+  .help-box{width:calc(100vw - 92px)}
+}
+
+/* ---------- LANDSCAPE PHONES ---------- */
+@media (max-height:520px) and (orientation:landscape){
+  .hero{min-height:130svh}
+  .page-hero{min-height:150svh}
+  .help-box{display:none}
+}
+
+/* ---------- HIGH-DPI / LARGE SCREENS ---------- */
+@media (min-width:1700px){
+  :root{--maxw:1400px}
+  .hero h1{font-size:6.8rem}
+}
+
+/* ---------- PRINT ---------- */
+@media print{
+  #preloader,.site-nav,.float-stack,.help-box,#curtain,.cursor-dot,.cursor-ring,video{display:none!important}
+  body{background:#fff;color:#000}
+}
